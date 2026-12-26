@@ -45,5 +45,6 @@ jobs:
       source-hash: ${{ needs.cache-workspace.outputs.cache-hash }}
       workflow: ${{ github.workflow }}
       coverage-requirement: ${{ vars.COVERAGE_REQUIREMENT }}
+      test-runner: ${{ vars.TEST_RUNNER || 'unittest' }}
     secrets:
       github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -13,6 +13,10 @@ on:
       coverage-requirement:
         required: false
         type: string
+      test-runner:
+        required: false
+        type: string
+        default: unittest
     secrets:
       github-token:
         required: true
@@ -39,9 +43,19 @@ jobs:
         run: |
           ./venv/bin/pip install --upgrade coverage
 
+      - name: Check Test Runner
+        if: inputs.test-runner == 'pytest'
+        run: |
+          ./venv/bin/python -c "import pytest" || { echo "test-runner is 'pytest' but pytest is not in the project's dependencies"; exit 1; }
+
       - name: Run Tests
         id: tests
-        run: ./venv/bin/coverage run -m unittest discover -v -s ${{ vars.TESTS_FOLDER || 'tests' }} && echo "TESTS_RESULT=passing" >> "$GITHUB_OUTPUT"
+        run: |
+          case "${{ inputs.test-runner }}" in
+            pytest)   ./venv/bin/coverage run -m pytest -v ${{ vars.TESTS_FOLDER || 'tests' }} ;;
+            unittest) ./venv/bin/coverage run -m unittest discover -v -s ${{ vars.TESTS_FOLDER || 'tests' }} ;;
+            *) echo "Unknown test-runner: ${{ inputs.test-runner }}"; exit 1 ;;
+          esac && echo "TESTS_RESULT=passing" >> "$GITHUB_OUTPUT"
         continue-on-error: true
 
       - name: Tests Failed
