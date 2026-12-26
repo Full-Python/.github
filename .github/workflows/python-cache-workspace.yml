@@ -21,7 +21,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Identify Source
         id: identify-source
@@ -30,7 +30,7 @@ jobs:
           cat $GITHUB_OUTPUT
 
       - name: Probe Cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         id: probe-cache
         with:
           key: source-${{ steps.identify-source.outputs.CACHE_HASH }}
@@ -57,7 +57,7 @@ jobs:
           ./venv_devautotools/bin/python -m devautotools deploy_local_venv
 
       - name: Update Cache
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           key: source-${{ steps.identify-source.outputs.CACHE_HASH }}
           path: ./

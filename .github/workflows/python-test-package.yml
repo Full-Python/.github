@@ -29,7 +29,7 @@ jobs:
       statuses: write
     steps:
       - name: Restore Workspace
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           key: source-${{ inputs.source-hash }}
           path: ./
@@ -80,7 +80,7 @@ jobs:
       statuses: write
     steps:
       - name: Restore Workspace
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           key: tested-${{ inputs.source-hash }}
           path: ./
