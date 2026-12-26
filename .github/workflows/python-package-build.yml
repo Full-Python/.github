@@ -37,6 +37,7 @@ jobs:
         id: build-package
         run: |
           ./venv/bin/python3 -m build --no-isolation && echo "RESULT=built" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
 
       - name: Set Failure Status for Build
         if: steps.build-package.outputs.RESULT != 'built'

@@ -1,4 +1,4 @@
-# This workflow builds and uploads development python artifacts
+# This workflow builds and uploads stable python artifacts
 
 name: Build and Publish Python Production Package
 on:

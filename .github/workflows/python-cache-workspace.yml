@@ -42,21 +42,25 @@ jobs:
         run: exit 0
 
       - name: Set up Python ${{ inputs.python-version }}
+        if: steps.probe-cache.outputs.cache-hit != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: ${{ inputs.python-version }}
 
       - name: Install Devautotools
+        if: steps.probe-cache.outputs.cache-hit != 'true'
         run: |
           python3 -m venv venv_devautotools
           ./venv_devautotools/bin/pip install --upgrade pip
           ./venv_devautotools/bin/pip install --upgrade devautotools
 
       - name: Deploy Local Virtual Environment
+        if: steps.probe-cache.outputs.cache-hit != 'true'
         run: |
           ./venv_devautotools/bin/python -m devautotools deploy_local_venv
 
       - name: Update Cache
+        if: steps.probe-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           key: source-${{ steps.identify-source.outputs.CACHE_HASH }}
