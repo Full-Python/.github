@@ -29,6 +29,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: dist-${{ inputs.source-hash }}
+          path: ./dist/
 
       - name: Create Github Pre-Release
         if: inputs.stable-version != true
